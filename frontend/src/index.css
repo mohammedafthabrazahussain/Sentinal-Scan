@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-base-950 text-slate-200 font-sans antialiased;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(139, 92, 246, 0.15), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(59, 130, 246, 0.1), transparent);
+  background-attachment: fixed;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.3);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.5);
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-base-800/60 backdrop-blur-xl border border-white/[0.06] rounded-2xl shadow-glass;
+  }
+
+  .glass-panel {
+    @apply bg-base-900/70 backdrop-blur-xl border border-white/[0.06] rounded-2xl;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-accent-blue to-accent-purple text-white font-semibold px-5 py-2.5 rounded-xl
+      shadow-glow hover:brightness-110 active:scale-[0.98] transition-all duration-150 disabled:opacity-40 disabled:pointer-events-none;
+  }
+
+  .btn-secondary {
+    @apply bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-medium px-5 py-2.5 rounded-xl
+      transition-all duration-150 active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none;
+  }
+
+  .btn-danger {
+    @apply bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-400 font-medium px-5 py-2.5 rounded-xl
+      transition-all duration-150 active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none;
+  }
+
+  .input-field {
+    @apply w-full bg-base-900/80 border border-white/10 rounded-xl px-4 py-3 text-slate-100 placeholder:text-slate-500
+      focus:outline-none focus:ring-2 focus:ring-accent-purple/60 focus:border-accent-purple/60 transition-all;
+  }
+
+  .severity-badge {
+    @apply text-xs font-semibold px-2.5 py-1 rounded-full border;
+  }
+}
+
+@keyframes scan-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+.animate-scan-sweep {
+  animation: scan-sweep 1.8s ease-in-out infinite;
+}
